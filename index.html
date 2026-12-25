@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструктор BPMN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142e47;background:#fff;font:15px system-ui}
+header,nav,footer{display:flex;align-items:center;gap:10px;padding:14px 22px;flex-wrap:wrap}
+header{background:#102e48;color:white}
+strong{font-size:19px;margin-right:auto}
+button,input{font:inherit;border:1px solid #c6d3de;padding:8px 12px;border-radius:6px;color:#153653;background:white}
+button{cursor:pointer}
+button:hover,button.active{background:#d7f0f3}
+button:disabled{opacity:.5;cursor:default}
+#save{background:#087c78;color:white;border:none}
+nav{border-bottom:1px solid #cad6e3}
+nav button:last-child{margin-left:auto}
+main{overflow:auto;background:radial-gradient(#c9d6e0 1px,transparent 1px) 0 0/18px 18px #f7fafc}
+svg{display:block;width:100%;min-width:920px;height:clamp(340px,56vh,620px);touch-action:none;user-select:none}
+g{cursor:grab}
+g[data-edge]{cursor:pointer}
+.selected .shape{stroke:#007e83;fill:#d7f6f1}
+text{font:16px system-ui;fill:#142e47;text-anchor:middle;pointer-events:none}
+footer{border-top:1px solid #cad6e3}
+#status{margin-left:auto;color:#16625f}
+#status.error{color:#aa301c}
+</style>
+<header><strong>Конструктор BPMN</strong>
+<button id="open">Открыть</button><input id="file" type="file" hidden accept=".bpmn,.xml">
+<button id="save">Скачать BPMN</button></header>
+<nav>
+<button data-type="startEvent">○ Начало</button>
+<button data-type="task">▢ Задача</button>
+<button data-type="exclusiveGateway">◇ Шлюз</button>
+<button data-type="endEvent">◯ Конец</button>
+<button id="connect">→ Поток</button>
+<button id="check">Проверить</button>
+</nav>
+<main><svg id="canvas" viewBox="0 0 1000 380" aria-label="Схема процесса"></svg></main>
+<footer><label>Подпись <input id="label" maxlength="32" disabled></label>
+<button id="remove" disabled>Удалить</button>
+<span id="status" role="status">Добавьте начальное событие</span></footer>
+<script src="model.js"></script>
+<script src="editor.js"></script>
+</html>
